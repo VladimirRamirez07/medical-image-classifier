@@ -16,6 +16,6 @@ dataset and pretrained weights) is run locally.
 - [ ] Phase 4 - Uncertainty: softmax entropy, temperature scaling and MC-dropout,
       with a calibration (ECE) metric.
 - [ ] Phase 5 - Explainability: Grad-CAM heat maps overlaid on the input.
-- [ ] Phase 6 - Web app: a FastAPI service with a custom frontend to upload an
+- [x] Phase 6 - Web app: a FastAPI service with a custom frontend to upload an
       image and see the prediction, confidence and heat map.
 - [ ] Phase 7 - Polish: CLI, documentation and a README gallery with screenshots.
