@@ -1,16 +1,24 @@
 import io
 
-from fastapi.testclient import TestClient
+import pytest
 from PIL import Image
 
-from medimg.app import create_app
+try:
+    from fastapi.testclient import TestClient
+except Exception:  # http backend not available for this starlette version
+    TestClient = None
+
 from medimg.config import Config
 from medimg.model import build_model
 
+pytestmark = pytest.mark.skipif(TestClient is None, reason="TestClient backend unavailable")
 
-def _client() -> TestClient:
+
+def _client() -> "TestClient":
     config = Config(num_classes=2, image_size=64)
     model = build_model(config.num_classes, pretrained=False, dropout=config.dropout)
+    from medimg.app import create_app
+
     return TestClient(create_app(model=model, config=config, mc_passes=4))
 
 
