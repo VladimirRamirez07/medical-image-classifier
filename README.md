@@ -8,11 +8,6 @@ The goal is not just accuracy: the model reports how confident it is (calibrated
 probabilities and predictive entropy) and shows *where* it looked (Grad-CAM heat
 maps), so a prediction can be inspected rather than trusted blindly.
 
-## Status
-
-Phase 0 - Foundation. Tooling (PyTorch, torchvision, MedMNIST, FastAPI),
-project structure, configuration and CI are in place.
-
 ## Dataset
 
 Training uses [MedMNIST](https://medmnist.com/) (PneumoniaMNIST by default): a
@@ -39,6 +34,23 @@ Development tasks:
     pytest               # run the test suite (synthetic data, no downloads)
     ruff check .         # lint
     ruff format .        # format
+
+## Train a model
+
+Training downloads the dataset and ImageNet weights, so run it locally:
+
+    python -m medimg train --dataset pneumoniamnist --epochs 5
+
+This saves a checkpoint to `models/model.pth`. Use `--no-freeze` to fine-tune
+the whole network instead of just the head.
+
+## Run the web app
+
+    python -m medimg serve --checkpoint models/model.pth
+
+Then open http://127.0.0.1:8000, upload a medical image, and the page shows the
+predicted class, calibrated confidence, a Monte-Carlo-dropout uncertainty score,
+the full probability breakdown, and a Grad-CAM heat map of where the model looked.
 
 ## Roadmap
 
