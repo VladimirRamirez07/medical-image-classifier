@@ -48,7 +48,7 @@ the whole network instead of just the head.
 
     python -m medimg serve --checkpoint models/model.pth
 
-Then open http://127.0.0.1:8000, upload a medical image, and the page shows the
+Then open http://127.0.0.1:8010, upload a medical image, and the page shows the
 predicted class, calibrated confidence, a Monte-Carlo-dropout uncertainty score,
 the full probability breakdown, and a Grad-CAM heat map of where the model looked.
 

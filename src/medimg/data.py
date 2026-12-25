@@ -8,6 +8,8 @@ data so the test suite and CI never download anything.
 
 from __future__ import annotations
 
+import os
+
 import torch
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
@@ -56,6 +58,9 @@ def load_medmnist(split: str, config: Config, download: bool = True, root: str |
         raise ValueError(f"unknown MedMNIST dataset: {config.dataset}")
     data_class = getattr(medmnist, INFO[config.dataset]["python_class"])
     transform = build_transform(config.image_size)
+    if root is None:
+        root = os.path.join(os.getcwd(), "data")
+    os.makedirs(root, exist_ok=True)
     return data_class(
         split=split,
         transform=transform,
