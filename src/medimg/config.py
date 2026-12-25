@@ -15,7 +15,7 @@ class Config:
     """Hyper-parameters and dataset settings for a run."""
 
     dataset: str = "pneumoniamnist"
-    image_size: int = 28
+    image_size: int = 64
     num_classes: int = 2
     batch_size: int = 64
     epochs: int = 5

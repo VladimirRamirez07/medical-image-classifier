@@ -7,7 +7,7 @@ def test_defaults() -> None:
     c = Config()
     assert c.dataset == "pneumoniamnist"
     assert c.num_classes == 2
-    assert c.image_size == 28
+    assert c.image_size == 64
 
 
 def test_overrides() -> None:
