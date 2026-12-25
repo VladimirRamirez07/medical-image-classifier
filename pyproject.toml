@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medical-image-classifier"
+version = "0.1.0"
+description = "Medical image classification with uncertainty estimates and Grad-CAM explainability, served through a web interface"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=9",
+    "matplotlib>=3.7",
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "medmnist>=3.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+medimg = "medimg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medimg"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
