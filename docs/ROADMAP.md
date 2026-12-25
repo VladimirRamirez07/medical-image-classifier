@@ -18,4 +18,4 @@ dataset and pretrained weights) is run locally.
 - [ ] Phase 5 - Explainability: Grad-CAM heat maps overlaid on the input.
 - [x] Phase 6 - Web app: a FastAPI service with a custom frontend to upload an
       image and see the prediction, confidence and heat map.
-- [ ] Phase 7 - Polish: CLI, documentation and a README gallery with screenshots.
+- [x] Phase 7 - Polish: CLI, documentation and a README gallery with screenshots.
